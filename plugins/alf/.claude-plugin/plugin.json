@@ -10,7 +10,7 @@
   "repository": "https://github.com/SmartAlfred/alf-plugin",
   "license": "MIT",
   "keywords": ["deploy", "hosting", "docker", "postgres", "europe"],
-  "icon": "./logo.png",
+  "icon": ".claude-plugin/icon.png",
   "documentationUrl": "https://runalf.com/docs/agents",
   "supportUrl": "https://runalf.com/contact",
   "privacyPolicyUrl": "https://runalf.com/privacy",

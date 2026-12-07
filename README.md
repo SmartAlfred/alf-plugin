@@ -16,6 +16,12 @@ Then ask Claude Code to put your project online, or run `/alf:deploy`.
 - **The `deploy` skill.** Claude installs the `alf` command line if it's missing and asks you to sign in once in your browser. Then it runs `alf launch`, which writes a Dockerfile and an `alf.toml` where they're missing, creates the databases your code uses, deploys it and gives you the address.
 - **Alf's MCP server** at `https://api.runalf.com/mcp`, so Claude can read logs, open previews, roll back and look after the app later. The first time, run `/mcp`, pick `alf` and choose Authenticate.
 
+## What it sends where
+
+- The MCP server talks to `api.runalf.com`, with the access you chose when you signed in (which organization, look or deploy, which projects).
+- `alf launch` and `alf deploy` upload your project's files to Alf so it can build them. In a git repository that leaves out what git ignores, so normally no `.env` or `node_modules`.
+- Nothing goes anywhere else. How Alf handles it: https://runalf.com/privacy
+
 A new account's first team needs no payment method to start. Prices: https://runalf.com/pricing
 
 ## Links
