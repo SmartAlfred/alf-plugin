@@ -1,0 +1,28 @@
+# Alf for Claude Code
+
+Put the app you're building online with [Alf](https://runalf.com), from Claude Code. Alf runs apps, databases and docker-compose stacks on servers in Europe.
+
+## Install
+
+```bash
+claude plugin marketplace add SmartAlfred/alf-plugin
+claude plugin install alf@runalf
+```
+
+Then ask Claude Code to put your project online, or run `/alf:deploy`.
+
+## What's in it
+
+- **The `deploy` skill.** Claude installs the `alf` command line if it's missing and asks you to sign in once in your browser. Then it runs `alf launch`, which writes a Dockerfile and an `alf.toml` where they're missing, creates the databases your code uses, deploys it and gives you the address.
+- **Alf's MCP server** at `https://api.runalf.com/mcp`, so Claude can read logs, open previews, roll back and look after the app later. The first time, run `/mcp`, pick `alf` and choose Authenticate.
+
+A new account's first team needs no payment method to start. Prices: https://runalf.com/pricing
+
+## Links
+
+- Docs: https://runalf.com/docs/agents
+- Privacy: https://runalf.com/privacy
+- Terms: https://runalf.com/terms
+- Contact: https://runalf.com/contact
+
+MIT licensed.

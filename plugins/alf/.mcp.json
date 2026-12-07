@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "alf": {
+      "type": "http",
+      "url": "https://api.runalf.com/mcp"
+    }
+  }
+}

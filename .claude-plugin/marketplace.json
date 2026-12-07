@@ -1,0 +1,14 @@
+{
+  "name": "runalf",
+  "description": "Alf's plugin for Claude Code: put the app you're building online and look after it.",
+  "owner": {
+    "name": "Alf"
+  },
+  "plugins": [
+    {
+      "name": "alf",
+      "source": "./plugins/alf",
+      "description": "Put the app you're building online with Alf, and look after it from Claude Code: deploys, logs, previews and rollbacks."
+    }
+  ]
+}
