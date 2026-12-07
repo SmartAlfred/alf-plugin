@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.runalf/alf",
+  "title": "Alf",
+  "description": "Deploy apps, databases and docker-compose stacks to servers in Europe, and look after them.",
+  "websiteUrl": "https://runalf.com/docs/agents",
+  "repository": {
+    "url": "https://github.com/SmartAlfred/alf-plugin",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://runalf.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.runalf.com/mcp"
+    }
+  ]
+}
