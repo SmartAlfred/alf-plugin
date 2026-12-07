@@ -5,16 +5,11 @@ description: Put the project in the working directory online with Alf (runalf.co
 
 # Put this project online with Alf
 
-Alf is a hosting platform with servers in Europe. You do the work with Alf's command line, `alf`. The user approves one thing in their browser: signing in. A new account's first team needs no payment method to start.
+Alf is a hosting platform with servers in Europe. You do the work with Alf's command line, `alf`. The user approves one thing in their browser: signing in.
 
-## 1. Install alf, if it isn't there
+## 1. Check that alf is installed
 
-`alf version` says whether it is. If not:
-
-- macOS, Linux: `curl -fsSL https://runalf.com/cli.sh | sh`
-- Windows (PowerShell): `irm https://runalf.com/cli.ps1 | iex`
-
-It puts one program in /usr/local/bin or ~/.local/bin and changes nothing else. If `alf` still isn't found, run it as `~/.local/bin/alf`.
+`alf version` says whether it is. If it isn't, don't install it yourself: ask the user to install it from https://runalf.com/docs/cli (one line for macOS, Linux or Windows), and carry on once `alf version` works. If it's installed but not found, try `~/.local/bin/alf`.
 
 ## 2. Sign in, if nobody is
 

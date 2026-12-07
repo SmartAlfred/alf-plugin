@@ -13,7 +13,7 @@ Then ask Claude Code to put your project online, or run `/runalf:deploy`.
 
 ## What's in it
 
-- **The `deploy` skill.** Claude installs the `alf` command line if it's missing and asks you to sign in once in your browser. Then it runs `alf launch`, which writes a Dockerfile and an `alf.toml` where they're missing, creates the databases your code uses, deploys it and gives you the address.
+- **The `deploy` skill.** If the `alf` command line is missing, Claude asks you to install it (one line, from https://runalf.com/docs/cli). Then it asks you to sign in once in your browser. Then it runs `alf launch`, which writes a Dockerfile and an `alf.toml` where they're missing, creates the databases your code uses, deploys it and gives you the address.
 - **Alf's MCP server** at `https://api.runalf.com/mcp`, so Claude can read logs, open previews, roll back and look after the app later. The first time, run `/mcp`, pick `alf` and choose Authenticate.
 
 ## What it sends where
