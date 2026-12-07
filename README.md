@@ -6,10 +6,10 @@ Put the app you're building online with [Alf](https://runalf.com), from Claude C
 
 ```bash
 claude plugin marketplace add SmartAlfred/alf-plugin
-claude plugin install alf@runalf
+claude plugin install runalf@runalf
 ```
 
-Then ask Claude Code to put your project online, or run `/alf:deploy`.
+Then ask Claude Code to put your project online, or run `/runalf:deploy`.
 
 ## What's in it
 

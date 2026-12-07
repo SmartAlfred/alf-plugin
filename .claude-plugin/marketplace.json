@@ -6,8 +6,8 @@
   },
   "plugins": [
     {
-      "name": "alf",
-      "source": "./plugins/alf",
+      "name": "runalf",
+      "source": "./plugins/runalf",
       "description": "Put the app you're building online with Alf, and look after it from Claude Code: deploys, logs, previews and rollbacks."
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "name": "alf",
+  "name": "runalf",
   "version": "0.1.0",
   "description": "Put the app you're building online with Alf, and look after it from Claude Code: deploys, logs, previews and rollbacks.",
   "author": {
