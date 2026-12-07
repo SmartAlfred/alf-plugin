@@ -24,6 +24,10 @@ Then ask Claude Code to put your project online, or run `/runalf:deploy`.
 
 A new account's first team needs no payment method to start. Prices: https://runalf.com/pricing
 
+## ChatGPT and Codex
+
+`openai/` is the same plugin for OpenAI's plugin directory: the MCP server and the deploy skill, in the Agent Plugins format. `sh openai/build.sh` makes the ZIP to upload.
+
 ## Links
 
 - Docs: https://runalf.com/docs/agents

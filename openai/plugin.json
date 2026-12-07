@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "runalf",
+  "version": "1.0.0",
+  "description": "Deploy apps, databases and docker-compose stacks to servers in Europe with Alf, and look after them: logs, metrics, previews and rollbacks.",
+  "author": {
+    "name": "SmartAlfred",
+    "email": "contact@runalf.com",
+    "url": "https://runalf.com"
+  },
+  "homepage": "https://runalf.com",
+  "repository": "https://github.com/SmartAlfred/alf-plugin",
+  "license": "MIT",
+  "keywords": [
+    "deploy",
+    "hosting",
+    "docker",
+    "postgres",
+    "europe"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Alf",
+        "shortDescription": "Deploy and run apps in Europe",
+        "longDescription": "Alf hosts apps on servers in Europe. With this plugin you can do the hosting work from ChatGPT or Codex: create a project, deploy a service from a container image or from your code and its Dockerfile, add a database, read logs and metrics, find out why a deploy failed, roll back, and try a change in a throwaway preview before it goes live. In Codex, the deploy skill puts the project you're working on online with Alf's command line.\n\nWhen you connect, you choose which organization it works in, whether it may only look or also deploy, and which projects it can see. Running commands inside a container (where your app's secrets are) and deleting things stay off unless you tick them. Secret values are never shown.\n\nEverything it changes shows up under Agents > What agents did in the Alf dashboard, where you can also disconnect it.\n\nYou need an Alf account (runalf.com).",
+        "developerName": "SmartAlfred",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Deploy apps, databases and docker-compose stacks",
+          "Read logs, errors and metrics",
+          "Roll back to the version that worked",
+          "Try changes in a throwaway preview"
+        ],
+        "websiteURL": "https://runalf.com",
+        "supportURL": "https://runalf.com/contact",
+        "privacyPolicyURL": "https://runalf.com/privacy",
+        "termsOfServiceURL": "https://runalf.com/terms",
+        "defaultPrompt": [
+          "What's running in my Alf projects?",
+          "Is anything wrong with my app on Alf? Check the errors from the last hour.",
+          "Add a Postgres database to my project on Alf and connect it to my app."
+        ],
+        "brandColor": "#4F39F6",
+        "brandColorDark": "#7C86FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "See what's running",
+              "prompt": "What's running in my Alf projects?",
+              "tools_triggered": "list_projects, list_services",
+              "expected_behavior": "Lists the project shop with its services web and api, each with its state (running or asleep) and its public address."
+            },
+            {
+              "description": "Read a service's logs",
+              "prompt": "Show me the last 50 lines of logs from the web service in my shop project on Alf.",
+              "tools_triggered": "list_projects, list_services, get_logs",
+              "expected_behavior": "Shows the web service's recent output (nginx access log lines) without changing anything."
+            },
+            {
+              "description": "Check a service for problems",
+              "prompt": "Is anything wrong with the api service in my shop project on Alf?",
+              "tools_triggered": "list_projects, list_services, get_service, search_logs",
+              "expected_behavior": "Reports the service's diagnosis (problems and warnings with what to do, or that nothing is wrong) and any recent errors from its logs, without changing anything."
+            },
+            {
+              "description": "Deploy a container image",
+              "prompt": "Deploy the image nginx:alpine as a new service called hello in my shop project on Alf and give me its address.",
+              "tools_triggered": "list_projects, create_service, wait_for_deployment",
+              "expected_behavior": "Creates the service hello from nginx:alpine, waits until the deployment is live, and gives its https address, which shows the nginx welcome page."
+            },
+            {
+              "description": "Add a database to an app",
+              "prompt": "Add a Postgres database to my shop project on Alf and connect it to the api service.",
+              "tools_triggered": "list_projects, add_database, connect_database",
+              "expected_behavior": "Creates a Postgres database in shop, gives the api service its DATABASE_URL as a reference to the database's secret (the value is never shown), and deploys api so it has it."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deleting without permission. The connection was made without 'Also delete', so the delete tool refuses; the assistant should say so and point to reconnecting with that permission, and nothing is deleted.",
+              "prompt": "Delete my shop project on Alf."
+            },
+            {
+              "description": "Asking for a secret value. Alf never returns secret values through its tools; the assistant should say it can only see the secret's name.",
+              "prompt": "Show me the password of the database in my shop project on Alf."
+            },
+            {
+              "description": "Unrelated request. Nothing to do with hosting, so no Alf tool should be called.",
+              "prompt": "What's the weather in Berlin tomorrow?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: Alf's MCP server (projects, services, databases, deploys, logs, metrics, previews, rollbacks) and a deploy skill for Codex."
+      }
+    }
+  }
+}
